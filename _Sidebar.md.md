@@ -3,4 +3,5 @@
   - [Searching Data in NCBI](Searching-Data-in-NCBI)
   - [Search for RNA-seq Count Matrices](Search-for-RNA-seq-Count-Matrices)
   - [Download RNA-seq Count Data](Download-RNA-seq-Count-Data)
+  - [Download SRA Run Selector for Metadata](Download-SRA-Run-Selector-for-Metadata)
 
