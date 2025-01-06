@@ -5,5 +5,6 @@
   - [Download RNA-seq Count Data](Download-RNA-seq-Count-Data)
   - [Download SRA Run Selector for Metadata](Download-SRA-Run-Selector-for-Metadata)
   - [Code for Splitting RNA-seq Datasets](Code-for-Splitting-RNA-seq-Datasets)
+  - [Code for Metadata Processing](Code-for-Metadata-Processing)
 
 
