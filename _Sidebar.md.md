@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Introduction](Introduction)
   - [NCBI GEO Use Case](NCBI-GEO-Use-Case)
+  - [Preprocessing the datasets](Preprocessing-the-datasets)
 
 
 
