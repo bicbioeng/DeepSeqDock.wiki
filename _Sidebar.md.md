@@ -10,9 +10,9 @@
   - [Download SRA Run Selector for Metadata](Download-SRA-Run-Selector-for-Metadata)
   - [Code for Splitting RNA-seq Datasets](Code-for-Splitting-RNA-seq-Datasets)
   - [Code for Metadata Processing](Code-for-Metadata-Processing)
+  - [Code for Generating GeneLength](Code-for-Generating-GeneLength)
 -->
  
-  - [Code for Generating GeneLength](Code-for-Generating-GeneLength)
   - [Run the following code for the Quick Start in the docker DeepSeqDock](Run-the-following-code-for-the-Quick-Start-in-the-docker-DeepSeqDock)
 
 
