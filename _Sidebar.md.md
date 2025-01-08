@@ -1,7 +1,8 @@
 - [Home](Home)
 - [Introduction](Introduction)
   - [NCBI GEO Use Case](NCBI-GEO-Use-Case)
-  - [Preprocessing the datasets](Preprocessing-the-datasets)
+  - [Preprocessing the Datasets](Preprocessing-the-Datasets)
+  - [Generating the Genelength](Generating-the-Genelength)
 
 
 
