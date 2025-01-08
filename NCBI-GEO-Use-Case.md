@@ -33,7 +33,7 @@ Here is the image for searching the **Alzheimer** from the NCBI Geo Datasets por
 
 From the above image, get the link address. 
 
-Paste the link in the **Google Colab** below to generate the **train, test and valid datasets**.
+Paste the link in the **Google Colab** below to generate the **train, test and valid datasets**. It will automatically generate the datasets after pasting the link and download the files. 
 
 https://colab.research.google.com/drive/1NDlcsrmZRJ5qJrxms0MmJtbsg5U6S2JW?usp=sharing
 
