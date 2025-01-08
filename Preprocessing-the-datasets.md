@@ -1,6 +1,8 @@
 **Step 1: Code for Splitting RNA-seq Datasets**
 
-In the NCBI Use Case, Step 3- After copying the link address, paste the link address in the google colab below:
+In the NCBI Use Case, Step 3- After copying the link address, paste the link address in the google colab below to generate the train, test and valid datasets:
+
+It will automatically download the files.
 
 https://colab.research.google.com/drive/1NDlcsrmZRJ5qJrxms0MmJtbsg5U6S2JW?usp=sharing
 
