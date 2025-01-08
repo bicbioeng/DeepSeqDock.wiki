@@ -199,21 +199,14 @@ def compress_and_download(output_directory):
         print(f"Error during compression or download: {e}")
 
 
+**Please paste your URLS here below :**
+
 # Example Usage
 if __name__ == "__main__":
     # List of URLs to process
     urls = [
         "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE190187&format=file&file=GSE190187_raw_counts_GRCh38.p13_NCBI.tsv.gz",
         "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE190185&format=file&file=GSE190185_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE203019&format=file&file=GSE203019_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE193386&format=file&file=GSE193386_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE199724&format=file&file=GSE199724_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE199715&format=file&file=GSE199715_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE188847&format=file&file=GSE188847_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE197725&format=file&file=GSE197725_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE180793&format=file&file=GSE180793_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE95673&format=file&file=GSE95673_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE199258&format=file&file=GSE199258_raw_counts_GRCh38.p13_NCBI.tsv.gz"
     ]
 
     # Define the output directory
