@@ -156,6 +156,35 @@ for input_file, output_file in zip(input_files, output_files):
 ```
 
 
-After completing the above process, new train, train, valid and genelength .csv file will be generated, which is only used for GeTMM, or GeVST preprocessing. Rename the files to train, test, valid and genelength .csv.
+After completing the above process, new train, train, valid and genelength .csv file will be generated, which is only used for GeTMM, or GeVST preprocessing. Rename the files to train, test, valid .csv.
 
+We only need two columns in the genelength table. ie. "gene" and "med". So, below is the code for generating the genelength.csv. 
 
+```python
+
+temp_csv_file = "/content/genelength_cleaned.csv"
+final_output_file = "genelength.csv"
+
+# Step 2: Read the CSV file
+df = pd.read_csv(temp_csv_file, low_memory=False)
+
+# Step 3: Extract 'GeneID' and 'Length' columns
+if 'EnsemblGeneID' in df.columns and 'Length' in df.columns:
+    filtered_df = df[['EnsemblGeneID', 'Length']].copy()
+
+    # Ensure 'GeneID' is string and 'Length' remains numeric
+    filtered_df['EnsemblGeneID'] = filtered_df['EnsemblGeneID'].astype(str).replace('nan', '')
+    filtered_df['Length'] = pd.to_numeric(filtered_df['Length'], errors='coerce')
+
+    # Rename the columns
+    filtered_df = filtered_df.rename(columns={"EnsemblGeneID": "gene", "Length": "med"})
+
+    # Step 4: Save to a new CSV file
+    filtered_df.to_csv(final_output_file, index=False, quoting = 2)
+    print(filtered_df.dtypes)
+    print(len(filtered_df))
+    print(f"Filtered file saved to '{final_output_file}' with 'gene' as string and 'med' as numeric.")
+else:
+    print("Error: 'GeneID' or 'Length' column not found in the input file.")
+
+```
