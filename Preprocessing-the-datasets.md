@@ -194,7 +194,8 @@ if __name__ == "__main__":
 The following code processes the metadata CSV file to extract key columns and remove duplicates:
 Upload the **SraRunTable** that was downloaded from NCBI portal. After running this code, it will generate a meta.csv file.
 
-Note: categories- can be any row names in the **SraRunTable.csv**. 
+Note: "categories" - is the values in the header row names in the SRARunTable. Eg: tissue, cell_type, cell_line, treatment, and so on. 
+**Categories should have multiple values and not similar value.**
 
 ```python
 
