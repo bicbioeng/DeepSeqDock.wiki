@@ -1,8 +1,8 @@
-**This process of generating genelength is Optional. Necessary only if wish to run all, GeTMM, or GeVST preprocessing.**
+**NOTE: This process of generating genelength is Optional. Necessary only if wish to run all, TPM, GeTMM, or GeVST preprocessing.**
 
 **Step 1: Code to generate the EnsembleId files**
 
-From the NCBI Use Case, Step 4- After downloading the **"Human.GRCh38.p13.annot.tsv.gz"**, upload that file in the google colab. 
+From the **NCBI Use Case** above, Step 4- After downloading the **"Human.GRCh38.p13.annot.tsv.gz"**, upload that file in the google colab. 
 
 Google Colab: 
 https://colab.research.google.com/drive/1jbvrAzUqD4CjPlsNshBU0Iydq1EKjpnF?usp=sharing
@@ -88,7 +88,7 @@ The above code generates the files with Ensemble ids. The saved file is final_df
 Google Colab: 
 https://colab.research.google.com/drive/1beB_sdx2Z2-v84U3nXjxithx47CRPLAI?usp=sharing
 
-After generating the final_df.csv file, which contains list of EnsemblGeneID, we need to check whether there are empty EnsemblGeneID in the code. 
+After generating the final_df.csv file containing a list of EnsemblGeneID, it is necessary to check for any empty EnsemblGeneID entries and remove duplicates from the file.
 
 ```python
 
@@ -101,11 +101,14 @@ genelength_df = pd.read_csv(genelength_file_path)
 # Remove rows where EnsemblGeneID is missing
 genelength_df_cleaned = genelength_df.dropna(subset=['EnsemblGeneID'])
 
-# Save the cleaned file
-cleaned_file_path = '/content/genelength_cleaned.csv'
-genelength_df_cleaned.to_csv(cleaned_file_path, index=False)
+# Remove duplicate EnsemblGeneID entries, keeping the first occurrence
+genelength_df_unique = genelength_df_cleaned.drop_duplicates(subset=['EnsemblGeneID'], keep='first')
 
-print(f"Cleaned file saved at: {cleaned_file_path}")
+# Save the cleaned file with unique EnsemblGeneID
+unique_file_path = '/content/genelength_unique.csv'
+genelength_df_unique.to_csv(unique_file_path, index=False)
+
+print(f"Cleaned and unique file saved at: {unique_file_path}")
 
 ```
 
@@ -166,10 +169,10 @@ for input_file in input_files:
 ```
 
 
-After completing the above process, new train, train, valid csv file will be generated, which is only used for GeTMM, or GeVST preprocessing. We will use the new train, test, valid .csv for the other pre-processing methods.
+After completing the above process, new train, test, and valid CSV files will be generated, specifically for TPM, GeTMM or GeVST preprocessing. These new CSV files will also be used for other preprocessing methods.
 
-We only need two columns in the genelength table. ie. "gene" and "med". So, below is the code for generating the genelength.csv. 
 
+Now, we only require the "gene" and "med" columns from the genelength table. Below is the code to generate the genelength.csv file with these selected columns.
 ```python
 
 temp_csv_file = "/content/genelength_cleaned.csv"
