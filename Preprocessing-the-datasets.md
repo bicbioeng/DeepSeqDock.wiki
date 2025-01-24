@@ -1,10 +1,9 @@
 **Step 1: Code for Splitting RNA-seq Datasets**
 
-**NOTE: ENSURE THAT THE DOWNLOADED RNA-SEQ DATASETS CONTAINS ONLY ENTRIES WHERE THE COUNT VALUES ARE GREATER THAN 10. THIS FILTERING STEP IS ESSENTIAL BECAUSE WE NEED SUFFICIENT DATA TO GENERATE TRAIN, TEST, AND VALIDATION FILES FOR DOWNSTREAM ANALYSIS.**
-
 In the NCBI Use Case, **Step 3**- After copying the link address, paste the link address in the google colab below to generate the train, test and valid datasets:
-
 It will automatically download the files.
+
+**NOTE: ENSURE THAT THE DOWNLOADED RNA-SEQ DATASETS CONTAINS ONLY ENTRIES WHERE THE COUNT VALUES ARE GREATER THAN 10. THIS FILTERING STEP IS ESSENTIAL BECAUSE WE NEED SUFFICIENT DATA TO GENERATE TRAIN, TEST, AND VALIDATION FILES FOR DOWNSTREAM ANALYSIS.**
 
 https://colab.research.google.com/drive/1NDlcsrmZRJ5qJrxms0MmJtbsg5U6S2JW?usp=sharing
 
@@ -196,7 +195,8 @@ if __name__ == "__main__":
 The following code processes the metadata CSV file to extract key columns and remove duplicates:
 Upload the **SraRunTable** that was downloaded from NCBI portal in the colab. After running the code below, it will generate a meta.csv file.
 
-NOTE: "CATEGORIES" REFERS TO THE VALUES PRESENT IN THE HEADER ROW NAMES OF THE SRARunTable, such as tisse, cell_type, cell_line, treatment, and other similar attributes.
+**NOTE: "CATEGORIES" REFERS TO THE VALUES PRESENT IN THE HEADER ROW NAMES OF THE SRARunTable, such as tisse, cell_type, cell_line, treatment, and other similar attributes.**
+
 **Categories should have multiple values and not similar value.**
 
 ```python
