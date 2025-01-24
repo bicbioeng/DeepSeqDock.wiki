@@ -10,7 +10,8 @@ Website: [NCBI Gene Expression Omnibus (GEO) DataSets](https://www.ncbi.nlm.nih.
 * Select relevant datasets for download.
 
 Here is the image for searching the **Alzheimer** from the NCBI Geo Datasets portal for **Homo sapiens**.
-![image1](https://github.com/user-attachments/assets/537f060f-f353-4afd-ac03-313c3ef24377)
+
+![image1](https://github.com/user-attachments/assets/1be8ad63-bf51-4341-a2b9-6484fed558b4)
 
 
 **Step 2. Search for RNA-seq Count Matrices**
@@ -20,7 +21,7 @@ Here is the image for searching the **Alzheimer** from the NCBI Geo Datasets por
 * Prioritize datasets that provide data split into train, validation, and test sets or can be manually split with more data.
 * Click on “Download RNA-seq counts”.
 
-![image2](https://github.com/user-attachments/assets/c71dfe45-8f52-4fb4-8140-54dab40d7bf2)
+![image2](https://github.com/user-attachments/assets/180c48a0-6446-4fbd-b2e4-c3a3430188fd)
 
 
 **Step 3. Download RNA-seq Count Data**
@@ -28,8 +29,8 @@ Here is the image for searching the **Alzheimer** from the NCBI Geo Datasets por
 * Navigate to the dataset of interest on NCBI.
 * Right click on “Series RNA-seq raw counts matrix” - eg: GSE255982_raw_counts_GRCh38.p13_NCBI.tsv.gz and **Copy the link address**.
    _Typically, files are provided in TSV or CSV formats._
+<img width="1429" alt="image3" src="https://github.com/user-attachments/assets/38db7120-3ab8-4178-92f1-61f186cf81a3" />
 
-![image3](https://github.com/user-attachments/assets/df779e13-3724-4607-8b0a-1f9218aefe4b)
 
 From the above image, get the link address. 
 
