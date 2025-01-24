@@ -31,6 +31,8 @@ Here is the image for searching the **Alzheimer** from the NCBI Geo Datasets por
    _Typically, files are provided in TSV or CSV formats._
 <img width="1429" alt="image3" src="https://github.com/user-attachments/assets/38db7120-3ab8-4178-92f1-61f186cf81a3" />
 
+<img width="1426" alt="image_new" src="https://github.com/user-attachments/assets/b17de134-e0a9-46df-8769-93baba0211d8" />
+
 
 From the above image, get the link address. 
 
@@ -44,13 +46,14 @@ https://colab.research.google.com/drive/1NDlcsrmZRJ5qJrxms0MmJtbsg5U6S2JW?usp=sh
 * We need this to export metadata:
   * This file will contain details like sample names, source names, and pathology.
 
+![image4](https://github.com/user-attachments/assets/9917d145-811c-48df-be69-758641ec0539)
 
-![image4](https://github.com/user-attachments/assets/913bb67b-0d61-47cc-be29-5c8a790dfe01)
+
 
 After clicking the SRA Run Selector button, the below webpage opens and click on the **Metadata** to download the SRARunTable, which will be later used to generate the meta.csv file.
 
-![image5](https://github.com/user-attachments/assets/acd3b026-98f3-4187-abe0-b08cdb9942cb)
 
+![image5](https://github.com/user-attachments/assets/ee2054ec-bd17-4568-b8f7-f11ca3bfa3db)
 
 
 
