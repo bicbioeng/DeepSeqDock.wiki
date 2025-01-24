@@ -4,6 +4,7 @@
 
 From the NCBI Use Case, Step 4- After downloading the **"Human.GRCh38.p13.annot.tsv.gz"**, upload that file in the google colab. 
 
+Google Colab: 
 https://colab.research.google.com/drive/1jbvrAzUqD4CjPlsNshBU0Iydq1EKjpnF?usp=sharing
 
 ```python
@@ -84,6 +85,7 @@ The above code generates the files with Ensemble ids. The saved file is final_df
 
 **Step 2: Code to generate Genelength and train, test, valid count matrix**
 
+Google Colab: 
 https://colab.research.google.com/drive/1beB_sdx2Z2-v84U3nXjxithx47CRPLAI?usp=sharing
 
 After generating the final_df.csv file, which contains list of EnsemblGeneID, we need to check whether there are empty EnsemblGeneID in the code. 
@@ -112,12 +114,16 @@ print(f"Cleaned file saved at: {cleaned_file_path}")
 
 ```python
 
+import os
 import pandas as pd
 
-# File paths for input and output
+# File paths for input
 input_files = ['test.csv', 'train.csv', 'valid.csv']
-output_files = ['test_filtered_updated.csv', 'train_filtered_updated.csv', 'valid_filtered_updated.csv']
-genelength_file_path = 'genelength_cleaned.csv'
+genelength_file_path = '/content/genelength_unique.csv'
+
+# New directory to save the output files
+output_dir = 'filtered_files'
+os.makedirs(output_dir, exist_ok=True)  # Create the directory if it doesn't exist
 
 # Load genelength.csv
 genelength_df = pd.read_csv(genelength_file_path)
@@ -132,31 +138,35 @@ genelength_df['Gene_ID'] = genelength_df['Gene_ID'].astype(str)
 gene_id_to_ensembl = dict(zip(genelength_df['Gene_ID'], genelength_df['Ensembl_Gene_ID']))
 
 # Process each file
-for input_file, output_file in zip(input_files, output_files):
+for input_file in input_files:
     # Load the input file
     df = pd.read_csv(input_file)
-    
+
     # Separate the first column from the rest
     first_column_name = df.columns[0]
     first_column = df[first_column_name]
-    
+
     # Filter the remaining columns: Keep only those present in the lookup dictionary
     filtered_columns = [col for col in df.columns[1:] if col in gene_id_to_ensembl]
-    
+
     # Update the DataFrame to include only the first column and filtered columns
     df_filtered = df[[first_column_name] + filtered_columns]
-    
+
     # Rename matching columns using the lookup dictionary
     updated_columns = [''] + [gene_id_to_ensembl.get(col, col) for col in filtered_columns]
     df_filtered.columns = updated_columns
-    
-    # Save the updated and filtered DataFrame to a new file
+
+    # Create the output file path
+    output_file = os.path.join(output_dir, input_file)
+
+    # Save the updated and filtered DataFrame to the new directory
     df_filtered.to_csv(output_file, index=False)
     print(f"Filtered and updated file saved at: {output_file}")
+
 ```
 
 
-After completing the above process, new train, train, valid and genelength .csv file will be generated, which is only used for GeTMM, or GeVST preprocessing. Rename the files to train, test, valid .csv.
+After completing the above process, new train, train, valid csv file will be generated, which is only used for GeTMM, or GeVST preprocessing. We will use the new train, test, valid .csv for the other pre-processing methods.
 
 We only need two columns in the genelength table. ie. "gene" and "med". So, below is the code for generating the genelength.csv. 
 
