@@ -1,6 +1,8 @@
 **Step 1: Code for Splitting RNA-seq Datasets**
 
-In the NCBI Use Case, Step 3- After copying the link address, paste the link address in the google colab below to generate the train, test and valid datasets:
+**NOTE: ENSURE THAT THE DOWNLOADED RNA-SEQ DATASETS CONTAINS ONLY ENTRIES WHERE THE COUNT VALUES ARE GREATER THAN 10. THIS FILTERING STEP IS ESSENTIAL BECAUSE WE NEED SUFFICIENT DATA TO GENERATE TRAIN, TEST, AND VALIDATION FILES FOR DOWNSTREAM ANALYSIS.**
+
+In the NCBI Use Case, **Step 3**- After copying the link address, paste the link address in the google colab below to generate the train, test and valid datasets:
 
 It will automatically download the files.
 
@@ -192,15 +194,15 @@ if __name__ == "__main__":
 **Step 2:  Code for Metadata Processing**
 
 The following code processes the metadata CSV file to extract key columns and remove duplicates:
-Upload the **SraRunTable** that was downloaded from NCBI portal. After running this code, it will generate a meta.csv file.
+Upload the **SraRunTable** that was downloaded from NCBI portal in the colab. After running the code below, it will generate a meta.csv file.
 
-Note: "categories" - is the values in the header row names in the SRARunTable. Eg: tissue, cell_type, cell_line, treatment, and so on. 
+NOTE: "CATEGORIES" REFERS TO THE VALUES PRESENT IN THE HEADER ROW NAMES OF THE SRARunTable, such as tisse, cell_type, cell_line, treatment, and other similar attributes.
 **Categories should have multiple values and not similar value.**
 
 ```python
 
 data = pd.read_csv("/content/SraRunTable.csv")
-metadata = data[['Sample Name', 'source_name', 'categories']]
+metadata = data[['Sample Name', 'source_name', 'CATEGORIES']]
 metadata_deduplicated = metadata.drop_duplicates(subset='Sample Name', keep='first')
 metadata_deduplicated.to_csv("/content/meta.csv", index=False)
 
